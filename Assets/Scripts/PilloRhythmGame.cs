@@ -14,6 +14,9 @@ public class PilloRhythmGame : MonoBehaviour
     [Tooltip("The target circle at the bottom where the player must press.")]
     public Transform targetCircle;
 
+    [Tooltip("Manager of the Combo System")]
+    public ComboManager comboManager;
+
     [Header("Gameplay Settings")]
     [Tooltip("Falling speed of the notes in Unity units per second.")]
     public float noteSpeed = 5f;
@@ -32,6 +35,7 @@ public class PilloRhythmGame : MonoBehaviour
     [Tooltip("Minimum pressure value required to register a button press.")]
     public int pressureThreshold = 50;
 
+    // Needs to be moved to ScoreManager.cs !!!!!
     [Header("Feedback & Stats (Read Only)")]
     public int score = 0;
     public int misses = 0;
@@ -204,6 +208,7 @@ public class PilloRhythmGame : MonoBehaviour
 
             score++;
             FlashTarget(Color.green);
+            comboManager.OnHit();
             Debug.Log($"HIT! Score: {score}");
         }
         else
@@ -216,6 +221,7 @@ public class PilloRhythmGame : MonoBehaviour
     private void RegisterMiss(string reason)
     {
         misses++;
+        comboManager.OnMiss();
         FlashTarget(Color.red);
         Debug.Log($"MISS ({reason}) | Total Misses: {misses}");
     }
