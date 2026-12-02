@@ -1,0 +1,141 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43957131baacfcd42b0fedb3b4161ed6, type: 3}
+  m_Name: Test_Level
+  m_EditorClassIdentifier: Assembly-CSharp::PilloRhythm.Core.MidiLevelDataAsset
+  musicClip: {fileID: 8300000, guid: 8ad4c2b042e81e142921bf5bc8f26cf9, type: 3}
+  playerClip: {fileID: 8300000, guid: cc06d262a2c761b4693440569c7390b0, type: 3}
+  missSfxClip: {fileID: 8300000, guid: 90bb45da515c02243957e233c9a995ac, type: 3}
+  firstBeatOffset: 0
+  approachTimeSeconds: 2
+  midiFileAsset: {fileID: 102900000, guid: c01a3e7602f4e584ba256f0579e05b79, type: 3}
+  notes:
+  - hitTimeSeconds: 3
+    audioDurationSeconds: 0.375
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 3.75
+    audioDurationSeconds: 0.375
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 4.5
+    audioDurationSeconds: 1.125
+    playableDurationSeconds: 1.125
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 6
+    audioDurationSeconds: 0.375
+    playableDurationSeconds: 0
+    noteType: 2
+    minPressure: 15
+    maxPressure: 55
+  - hitTimeSeconds: 6.75
+    audioDurationSeconds: 0.375
+    playableDurationSeconds: 0
+    noteType: 3
+    minPressure: 55
+    maxPressure: 100
+  - hitTimeSeconds: 7.5
+    audioDurationSeconds: 1.125
+    playableDurationSeconds: 1.125
+    noteType: 4
+    minPressure: 15
+    maxPressure: 55
+  - hitTimeSeconds: 9
+    audioDurationSeconds: 1.125
+    playableDurationSeconds: 1.125
+    noteType: 5
+    minPressure: 55
+    maxPressure: 100
+  - hitTimeSeconds: 10.5
+    audioDurationSeconds: 1.125
+    playableDurationSeconds: 1.125
+    noteType: 6
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 12
+    audioDurationSeconds: 0.25
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 12.5
+    audioDurationSeconds: 0.25
+    playableDurationSeconds: 0
+    noteType: 2
+    minPressure: 15
+    maxPressure: 55
+  - hitTimeSeconds: 13
+    audioDurationSeconds: 0.25
+    playableDurationSeconds: 0
+    noteType: 3
+    minPressure: 55
+    maxPressure: 100
+  - hitTimeSeconds: 13.5
+    audioDurationSeconds: 0.75
+    playableDurationSeconds: 0.75
+    noteType: 7
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 15
+    audioDurationSeconds: 0.25
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 15.5
+    audioDurationSeconds: 0.25
+    playableDurationSeconds: 0
+    noteType: 2
+    minPressure: 15
+    maxPressure: 55
+  - hitTimeSeconds: 16
+    audioDurationSeconds: 1
+    playableDurationSeconds: 1
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 18
+    audioDurationSeconds: 0.25
+    playableDurationSeconds: 0
+    noteType: 3
+    minPressure: 55
+    maxPressure: 100
+  - hitTimeSeconds: 18.5
+    audioDurationSeconds: 0.25
+    playableDurationSeconds: 0
+    noteType: 2
+    minPressure: 15
+    maxPressure: 55
+  - hitTimeSeconds: 19
+    audioDurationSeconds: 1
+    playableDurationSeconds: 1
+    noteType: 4
+    minPressure: 15
+    maxPressure: 55
+  - hitTimeSeconds: 21
+    audioDurationSeconds: 1
+    playableDurationSeconds: 1
+    noteType: 6
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 23
+    audioDurationSeconds: 1
+    playableDurationSeconds: 1
+    noteType: 7
+    minPressure: 15
+    maxPressure: 100

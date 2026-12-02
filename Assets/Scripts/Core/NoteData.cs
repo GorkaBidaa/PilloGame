@@ -5,6 +5,8 @@ namespace PilloRhythm.Core
 {
     public enum PilloNoteType
     {
+        NormalTap,
+        NormalHold,
         SoftTap,
         HardTap,
         SoftHold,
@@ -16,21 +18,28 @@ namespace PilloRhythm.Core
     [Serializable]
     public struct NoteEventData
     {
-        [Tooltip("hit time in seconds from the start of the song")]
+        [Tooltip("Hit time in seconds from the start of the song.")]
         public double hitTimeSeconds;
 
-        [Tooltip("Duration in seconds")]
-        public double durationSeconds;
+        [Tooltip("Real musical duration from MIDI in seconds.")]
+        public double audioDurationSeconds;
 
-        [Tooltip("Which type of note this is")]
+        [Tooltip("Gameplay hold duration in seconds (0 for Taps; full length for Holds and Graduals).")]
+        public double playableDurationSeconds;
+
+        [Tooltip("Pillo note type mapped from MIDI Channel (0-7).")]
         public PilloNoteType noteType;
 
         [Range(0, 100)]
-        [Tooltip("Target pressure value (0-100).")]
-        public int targetPressureStart;
+        [Tooltip("Minimum accepted pressure (0-100).")]
+        public int minPressure;
 
         [Range(0, 100)]
-        [Tooltip("Ending pressure for Gradual notes.")]
-        public int targetPressureEnd;
+        [Tooltip("Maximum accepted pressure (0-100).")]
+        public int maxPressure;
+
+        public bool IsTap => noteType == PilloNoteType.NormalTap
+                          || noteType == PilloNoteType.SoftTap
+                          || noteType == PilloNoteType.HardTap;
     }
 }
