@@ -1,11 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Hulan.PilloSDK.DeviceManager;
 using PilloRhythm.Core;
-#if ENABLE_INPUT_SYSTEM
-using UnityEngine.InputSystem;
-#endif
 
 namespace PilloRhythm.Gameplay
 {
@@ -22,23 +18,19 @@ namespace PilloRhythm.Gameplay
         public Transform hitLinePoint;
 
         [Header("Seek & Playback")]
-        [Tooltip("Start playing at this second")]
+        [Tooltip("Start playing at this second.")]
         [Min(0f)]
         public double startAtSeconds = 0.0;
 
         [Tooltip("Small buffer before music starts so audio and visuals stay locked.")]
         public double scheduleDelay = 0.5;
 
-        [Header("Basic Test Hit Detection")]
+        [Header("Hit Detection")]
         [Tooltip("Allowed timing window (+/- seconds) around the hit line.")]
         public double hitWindowSeconds = 0.20;
 
-        [Tooltip("Minimum Pillo pressure (0-100) to count as pressed.")]
-        [Range(1, 100)]
-        public int pressThreshold = 15;
-
-        [Tooltip("Allow holding Spacebar to test without the physical Pillo.")]
-        public bool allowSpacebarTest = true;
+        [Tooltip("If enabled, Soft and Hard notes must match their min/max pressure range.")]
+        public bool checkPressureRange = false;
 
         public bool logEvents = true;
 
@@ -46,7 +38,7 @@ namespace PilloRhythm.Gameplay
         public double currentSongTime;
         public int latestPilloPressure;
 
-        // C# events for animations, UI, and future systems
+        // C# events for animations, UI, and input feedback
         public event Action<NoteEventData> OnNoteHit;
         public event Action<NoteEventData> OnHoldCompleted;
         public event Action<NoteEventData> OnHoldReleasedEarly;
@@ -58,7 +50,7 @@ namespace PilloRhythm.Gameplay
         private double dspSongStartTime;
         private bool isPlaying;
         private int nextNoteIndex;
-        private bool wasPressedLastFrame;
+        private bool isInputHeld;
 
         private class ActiveNote
         {
@@ -70,18 +62,6 @@ namespace PilloRhythm.Gameplay
         }
 
         private readonly List<ActiveNote> activeNotes = new List<ActiveNote>();
-
-        private void OnEnable()
-        {
-            // Listen for Pillo pressure changes
-            PilloDeviceManager.onPeripheralPressureDidChange += HandlePilloPressure;
-        }
-
-        private void OnDisable()
-        {
-            // Stop listening when this object is disabled
-            PilloDeviceManager.onPeripheralPressureDidChange -= HandlePilloPressure;
-        }
 
         private void Start()
         {
@@ -129,8 +109,22 @@ namespace PilloRhythm.Gameplay
                 nextNoteIndex++;
             }
 
-            wasPressedLastFrame = false;
+            isInputHeld = false;
             isPlaying = true;
+        }
+
+        // Called every frame by SimpleNoteInput to report hold state and pressure
+        public void SetInputState(bool isPressed, int pressure)
+        {
+            isInputHeld = isPressed;
+            latestPilloPressure = pressure;
+        }
+
+        // Called by SimpleNoteInput on the exact frame the player presses
+        public void OnInputPressed(int pressure)
+        {
+            if (!isPlaying) return;
+            TryHitClosestNote(pressure);
         }
 
         private void Update()
@@ -142,22 +136,23 @@ namespace PilloRhythm.Gameplay
             OnSongTimeUpdated?.Invoke(currentSongTime);
 
             SpawnUpcomingNotes();
-            HandleInputAndEvaluateNotes();
+            EvaluateHoldsAndMisses();
             UpdateNotePositionsAndCleanup();
         }
 
         private void SpawnUpcomingNotes()
         {
             double approach = levelData.approachTimeSeconds;
+            float trackDistance = Vector3.Distance(spawnPoint.position, hitLinePoint.position);
 
-            // Spawn notes ahead of time so they glide toward the hit line
+            // Spawn notes ahead of time with exact length based on track speed
             while (nextNoteIndex < levelData.notes.Count)
             {
                 NoteEventData nextNote = levelData.notes[nextNoteIndex];
                 if (currentSongTime >= nextNote.hitTimeSeconds - approach)
                 {
                     NoteVisual visual = Instantiate(notePrefab, spawnPoint.position, Quaternion.identity);
-                    visual.Initialize(nextNote);
+                    visual.Initialize(nextNote, trackDistance, approach);
                     activeNotes.Add(new ActiveNote { visual = visual, data = nextNote });
                     nextNoteIndex++;
                 }
@@ -165,18 +160,8 @@ namespace PilloRhythm.Gameplay
             }
         }
 
-        private void HandleInputAndEvaluateNotes()
+        private void EvaluateHoldsAndMisses()
         {
-            bool isPressedNow = IsInputPressed();
-            bool justPressed = isPressedNow && !wasPressedLastFrame;
-
-            // 1. Check for a new hit on press
-            if (justPressed)
-            {
-                TryHitClosestNote();
-            }
-
-            // 2. Check active holds and missed notes
             for (int i = 0; i < activeNotes.Count; i++)
             {
                 ActiveNote item = activeNotes[i];
@@ -191,17 +176,23 @@ namespace PilloRhythm.Gameplay
                     {
                         item.isHolding = false;
                         item.isResolved = true;
+                        if (item.visual != null)
+                            item.visual.gameObject.SetActive(false);
+
                         OnHoldCompleted?.Invoke(item.data);
 
                         if (logEvents)
                             Debug.Log($"[MidiConductor] HOLD COMPLETE: {item.data.noteType}");
                     }
-                    // Released early -> cut the player audio smoothly
-                    else if (!isPressedNow)
+                    // Released early -> cut player audio smoothly
+                    else if (!isInputHeld)
                     {
                         item.isHolding = false;
                         item.isResolved = true;
                         audioSlicer.StopActiveSliceWithFade();
+                        if (item.visual != null)
+                            item.visual.SetDimmed();
+
                         OnHoldReleasedEarly?.Invoke(item.data);
 
                         if (logEvents)
@@ -213,17 +204,18 @@ namespace PilloRhythm.Gameplay
                     // Note passed the hit window without being pressed -> Miss
                     item.isResolved = true;
                     audioSlicer.PlayMissSfx();
+                    if (item.visual != null)
+                        item.visual.SetDimmed();
+
                     OnNoteMissed?.Invoke(item.data);
 
                     if (logEvents)
                         Debug.Log($"[MidiConductor] MISS: {item.data.noteType} at {item.data.hitTimeSeconds:F2}s");
                 }
             }
-
-            wasPressedLastFrame = isPressedNow;
         }
 
-        private void TryHitClosestNote()
+        private void TryHitClosestNote(int pressure)
         {
             ActiveNote bestMatch = null;
             double bestDistance = double.MaxValue;
@@ -244,6 +236,14 @@ namespace PilloRhythm.Gameplay
 
             if (bestMatch == null) return;
 
+            // Optionally check if the press matches the note's Soft/Hard pressure range
+            if (checkPressureRange && (pressure < bestMatch.data.minPressure || pressure > bestMatch.data.maxPressure))
+            {
+                if (logEvents)
+                    Debug.Log($"[MidiConductor] WRONG PRESSURE ({pressure}) for {bestMatch.data.noteType} [{bestMatch.data.minPressure}-{bestMatch.data.maxPressure}]");
+                return;
+            }
+
             // Trigger the note's audio slice right now
             bestMatch.wasHit = true;
             audioSlicer.PlaySlice(bestMatch.data.hitTimeSeconds, bestMatch.data.audioDurationSeconds);
@@ -261,8 +261,10 @@ namespace PilloRhythm.Gameplay
             }
             else
             {
-                // Holds and gradual notes stay active until released or finished
+                // Holds stay active and glow until released or completed
                 bestMatch.isHolding = true;
+                if (bestMatch.visual != null)
+                    bestMatch.visual.SetHolding(true);
             }
         }
 
@@ -279,7 +281,7 @@ namespace PilloRhythm.Gameplay
                 if (item.visual != null)
                     item.visual.SetNormalizedPosition(spawnPoint.position, hitLinePoint.position, progress);
 
-                // Remove old notes after they pass the hit line
+                // Remove old notes after their tail passes the hit line
                 if (currentSongTime > item.data.hitTimeSeconds + item.data.playableDurationSeconds + 0.6)
                 {
                     if (item.visual != null)
@@ -287,21 +289,6 @@ namespace PilloRhythm.Gameplay
                     activeNotes.RemoveAt(i);
                 }
             }
-        }
-
-        private bool IsInputPressed()
-        {
-            // Check Pillo pressure first
-            if (latestPilloPressure >= pressThreshold) return true;
-
-            // Optional Spacebar support for quick keyboard testing
-            if (!allowSpacebarTest) return false;
-
-#if ENABLE_INPUT_SYSTEM
-            return Keyboard.current != null && Keyboard.current.spaceKey.isPressed;
-#else
-            return Input.GetKey(KeyCode.Space);
-#endif
         }
 
         private void ClearActiveNotes()
@@ -312,11 +299,6 @@ namespace PilloRhythm.Gameplay
                     Destroy(activeNotes[i].visual.gameObject);
             }
             activeNotes.Clear();
-        }
-
-        private void HandlePilloPressure(string identifier, int pressure)
-        {
-            latestPilloPressure = pressure;
         }
     }
 }
