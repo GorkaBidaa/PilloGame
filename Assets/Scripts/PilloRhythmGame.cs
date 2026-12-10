@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Hulan.PilloSDK.DeviceManager;
+using Assets.Scripts;
 
 public class PilloRhythmGame : MonoBehaviour
 {
@@ -14,8 +15,9 @@ public class PilloRhythmGame : MonoBehaviour
     [Tooltip("The target circle at the bottom where the player must press.")]
     public Transform targetCircle;
 
-    [Tooltip("Manager of the Combo System")]
+    [Tooltip("Manager of the Combo & Score System")]
     public ComboManager comboManager;
+    public ScoreManager scoreManager;
 
     [Header("Gameplay Settings")]
     [Tooltip("Falling speed of the notes in Unity units per second.")]
@@ -209,6 +211,7 @@ public class PilloRhythmGame : MonoBehaviour
             score++;
             FlashTarget(Color.green);
             comboManager.OnHit();
+            scoreManager.UpdateScore();
             Debug.Log($"HIT! Score: {score}");
         }
         else

@@ -1,79 +1,62 @@
-using UnityEngine;
 using TMPro;
-using System;
-using Assets.Scripts;
+using UnityEngine;
 
 public class ComboManager : MonoBehaviour
 {
-
     [Header("UI References")]
     [SerializeField] private TMP_Text multiplierText;
     [SerializeField] private TMP_Text counterText;
 
     [Header("References")]
-    [SerializeField] private ScoreManager scoreManager;
-    [SerializeField] private SqueezeAnimation pillowSqueeze;
+    [SerializeField] private UISpritesAnimation spritesAnimation;
 
     [Header("Values")]
     public int counterValue = 0;
     public int multiplierValue = 1;
 
-
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        multiplierText.text = $"x{multiplierValue}";
-        counterText.text = counterValue.ToString();
-
-        if (counterValue >= 5)
-        {
-            SetMultiplier(2);
-        }
-        else if (counterValue >= 60)
-        {
-            SetMultiplier(3);
-        }
-        else if (counterValue >= 100)
-        {
-            SetMultiplier(4);
-        }
-        else
-        {
-            SetMultiplier(1);
-        }
-
+        UpdateUI();
     }
 
     public void OnHit()
     {
-        pillowSqueeze.Play();
         counterValue++;
 
+        int nextMultiplier;
+        if (counterValue >= 100)
+            nextMultiplier = 4;
+        else if (counterValue >= 60)
+            nextMultiplier = 3;
+        else if (counterValue >= 5)
+            nextMultiplier = 2;
+        else
+            nextMultiplier = 1;
+
+        bool multiplierIncreased = nextMultiplier > multiplierValue;
+        multiplierValue = nextMultiplier;
+
+        if (multiplierIncreased)
+            spritesAnimation.MultiplierPop();
+        else
+            spritesAnimation.Squeeze();
+
+        UpdateUI();
     }
 
     public void OnMiss()
     {
-        ResetCombo();
-    }
-
-    private void ResetCombo()
-    {
-        multiplierValue = 1;
         counterValue = 0;
+        multiplierValue = 1;
+
+        spritesAnimation.CancelMultiplierPop();
+        UpdateUI();
     }
 
-    private void SetMultiplier(int value)
+    private void UpdateUI()
     {
-
-        multiplierValue = value;
+        multiplierText.text = $"x{multiplierValue}";
+        counterText.text = counterValue.ToString();
 
     }
 }
-;
