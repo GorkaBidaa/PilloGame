@@ -5,6 +5,7 @@ namespace PilloRhythm.Core
 {
     public enum PilloNoteType
     {
+        AutoPlay,
         NormalTap,
         NormalHold,
         SoftTap,
@@ -24,10 +25,10 @@ namespace PilloRhythm.Core
         [Tooltip("Real musical duration from MIDI in seconds.")]
         public double audioDurationSeconds;
 
-        [Tooltip("Gameplay hold duration in seconds (0 for Taps; full length for Holds and Graduals).")]
+        [Tooltip("Gameplay hold duration in seconds (0 for Taps and AutoPlay; full length for Holds and Graduals).")]
         public double playableDurationSeconds;
 
-        [Tooltip("Pillo note type mapped from MIDI Channel (0-7).")]
+        [Tooltip("Pillo note type mapped from MIDI Channel (0-8).")]
         public PilloNoteType noteType;
 
         [Range(0, 100)]
@@ -38,8 +39,10 @@ namespace PilloRhythm.Core
         [Tooltip("Maximum accepted pressure (0-100).")]
         public int maxPressure;
 
+        public bool IsAutoPlay => noteType == PilloNoteType.AutoPlay;
+
         public bool IsTap => noteType == PilloNoteType.NormalTap
-                          || noteType == PilloNoteType.SoftTap
-                          || noteType == PilloNoteType.HardTap;
+            || noteType == PilloNoteType.SoftTap
+            || noteType == PilloNoteType.HardTap;
     }
 }

@@ -21,7 +21,7 @@ namespace PilloRhythm.Editor
 
             GUILayout.Space(10);
             // Add a button to import MIDI notes.
-            if (GUILayout.Button("Import Notes from MIDI (8 Channels + Auto Tempo Map)", GUILayout.Height(34)))
+            if (GUILayout.Button("Import Notes from MIDI (9 Channels + Auto Tempo Map)", GUILayout.Height(34)))
             {
                 ImportMidi(levelData);
             }
@@ -83,7 +83,7 @@ namespace PilloRhythm.Editor
             MidiFile midiFile = MidiFile.Read(fullPath);
             TempoMap tempoMap = midiFile.GetTempoMap();
 
-            Undo.RecordObject(levelData, "Import MIDI Notes (8 Channels)");
+            Undo.RecordObject(levelData, "Import MIDI Notes (9 Channels)");
             // Remove notes from a previous import.
             levelData.notes.Clear();
 
@@ -108,7 +108,7 @@ namespace PilloRhythm.Editor
                 {
                     hitTimeSeconds = startSec,
                     audioDurationSeconds = audioDurSec,
-                    playableDurationSeconds = isTap ? 0.0 : audioDurSec,
+                    playableDurationSeconds = (isTap || mappedType == PilloNoteType.AutoPlay) ? 0.0 : audioDurSec,
                     noteType = mappedType,
                     minPressure = minP,
                     maxPressure = maxP
@@ -120,7 +120,7 @@ namespace PilloRhythm.Editor
             EditorUtility.SetDirty(levelData);
             AssetDatabase.SaveAssets();
 
-            Debug.Log($"[MidiLevelDataEditor] Imported {levelData.notes.Count} notes using 8-Channel mapping + Tempo Map from '{levelData.midiFileAsset.name}'.");
+            Debug.Log($"[MidiLevelDataEditor] Imported {levelData.notes.Count} notes using 9-Channel mapping + Tempo Map from '{levelData.midiFileAsset.name}'.");
         }
 
         private static PilloNoteType MapChannelToPilloType(int midiChannel)
@@ -128,14 +128,15 @@ namespace PilloRhythm.Editor
             // Convert each MIDI channel to a Pillo note type.
             return midiChannel switch
             {
-                0 => PilloNoteType.NormalTap,      // Channel 1 (Color 1)
-                1 => PilloNoteType.NormalHold,     // Channel 2 (Color 2)
-                2 => PilloNoteType.SoftTap,        // Channel 3 (Color 3)
-                3 => PilloNoteType.HardTap,        // Channel 4 (Color 4)
-                4 => PilloNoteType.SoftHold,       // Channel 5 (Color 5)
-                5 => PilloNoteType.HardHold,       // Channel 6 (Color 6)
-                6 => PilloNoteType.GradualPress,   // Channel 7 (Color 7)
-                7 => PilloNoteType.GradualRelease, // Channel 8 (Color 8)
+                0 => PilloNoteType.AutoPlay,       // Channel 0 (Color 1)
+                1 => PilloNoteType.NormalTap,      // Channel 1 (Color 2)
+                2 => PilloNoteType.NormalHold,     // Channel 2 (Color 3)
+                3 => PilloNoteType.SoftTap,        // Channel 3 (Color 4)
+                4 => PilloNoteType.HardTap,        // Channel 4 (Color 5)
+                5 => PilloNoteType.SoftHold,       // Channel 5 (Color 6)
+                6 => PilloNoteType.HardHold,       // Channel 6 (Color 7)
+                7 => PilloNoteType.GradualPress,   // Channel 7 (Color 8)
+                8 => PilloNoteType.GradualRelease, // Channel 8 (Color 9)
                 _ => PilloNoteType.NormalTap
             };
         }
@@ -145,6 +146,7 @@ namespace PilloRhythm.Editor
             // Get the default pressure range for the note type.
             return type switch
             {
+                PilloNoteType.AutoPlay => (0, 0),
                 PilloNoteType.NormalTap => (15, 100),
                 PilloNoteType.NormalHold => (15, 100),
                 PilloNoteType.SoftTap => (15, 55),

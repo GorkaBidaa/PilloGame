@@ -1,0 +1,1305 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43957131baacfcd42b0fedb3b4161ed6, type: 3}
+  m_Name: TestGorka
+  m_EditorClassIdentifier: Assembly-CSharp::PilloRhythm.Core.MidiLevelDataAsset
+  musicClip: {fileID: 8300000, guid: 1c943439a98cfd64dbbceb1f491ea809, type: 3}
+  playerClip: {fileID: 8300000, guid: c58f1693fb39db74baf5887831ef8091, type: 3}
+  missSfxClip: {fileID: 0}
+  firstBeatOffset: 0
+  approachTimeSeconds: 2
+  midiFileAsset: {fileID: 102900000, guid: 155e2e80e36b05b42bde1e2a8823a65b, type: 3}
+  notes:
+  - hitTimeSeconds: 3.47826
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0.869565
+    noteType: 2
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 4.347825
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 5.652173
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 6.086955
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 6.521738
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 6.95652
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 7.391303
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 3
+    minPressure: 15
+    maxPressure: 55
+  - hitTimeSeconds: 7.826085
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 8.260868
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 8.69565
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0.869565
+    noteType: 5
+    minPressure: 15
+    maxPressure: 55
+  - hitTimeSeconds: 9.565215
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 3
+    minPressure: 15
+    maxPressure: 55
+  - hitTimeSeconds: 10.43478
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 11.304345
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 1.304348
+    noteType: 2
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 12.608693
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 13.043475
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 13.478258
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 13.91304
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 14.347823
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0.434782
+    noteType: 2
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 14.782605
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 15.217388
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 15.65217
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 4
+    minPressure: 55
+    maxPressure: 100
+  - hitTimeSeconds: 16.521735
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 17.3913
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0.869565
+    noteType: 2
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 18.260865
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 1.304348
+    noteType: 2
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 19.565213
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 19.999995
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 20.434778
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 20.86956
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 21.304343
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 21.739125
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 22.173908
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 22.60869
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 23.478255
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 24.34782
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 25.217385
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 26.521733
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 26.956515
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 27.391298
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 27.82608
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 28.260863
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 28.695645
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 29.130428
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 29.56521
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 30.434775
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 31.30434
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 32.173905
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 33.478253
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 33.913035
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 34.347818
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 34.7826
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 35.217383
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 35.652165
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 36.086948
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 36.52173
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 37.391295
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 38.26086
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 39.130425
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 40.434773
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 40.869555
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 41.304338
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 41.73912
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 42.173903
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 42.608685
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 43.043468
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 43.47825
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 44.347815
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 45.21738
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 46.086945
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 47.391293
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 47.826075
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 48.260858
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 48.69564
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 49.565205
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 50.869553
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 51.304335
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 51.739118
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 52.1739
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 53.043465
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 54.347813
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 54.782595
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 55.217378
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 55.65216
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 56.521725
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 57.39129
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 59.13042
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 59.999985
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 0
+    minPressure: 0
+    maxPressure: 0
+  - hitTimeSeconds: 61.304333
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 61.739115
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 62.173898
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 62.60868
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 63.478245
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 64.782593
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 65.217375
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 65.652158
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 66.08694
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 66.521723
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 66.956505
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 68.260853
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 68.695635
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 69.999983
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 70.434765
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 70.869548
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 71.30433
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 71.739113
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 72.173895
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 72.608678
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 73.04346
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 73.913025
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 75.217373
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 75.652155
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 76.086938
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 76.52172
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 77.391285
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 78.695633
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 79.130415
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 79.565198
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 79.99998
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 80.434763
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 80.869545
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 82.173893
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 82.608675
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 83.913023
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 84.347805
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 84.782588
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 85.21737
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 85.652153
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 86.086935
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 86.521718
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 86.9565
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 87.826065
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 89.130413
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 89.565195
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 89.999978
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 90.43476
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 91.304325
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 92.608673
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 93.043455
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 93.478238
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 93.91302
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 94.347803
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 94.782585
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 96.086933
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 96.521715
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 97.826063
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 98.260845
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 98.695628
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 99.13041
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 99.565193
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 99.999975
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 100.434758
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 100.86954
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 101.739105
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 103.043453
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 103.478235
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 103.913018
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 104.3478
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 104.782583
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 105.217365
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 105.652148
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 106.08693
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 107.82606
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 108.695625
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 109.999973
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 110.434755
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 110.869538
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 111.30432
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 111.739103
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 112.173885
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 112.608668
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 113.04345
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 114.78258
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 115.652145
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 116.956493
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 117.391275
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 117.826058
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 118.26084
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 118.695623
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 119.130405
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 119.565188
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 119.99997
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 120.434753
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 120.869535
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 121.304318
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 121.7391
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 122.608665
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 123.47823
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 124.347795
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 125.21736
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 126.086925
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 127.391273
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 127.826055
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 128.260838
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 128.69562
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 129.130403
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 129.565185
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 129.999968
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 130.43475
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 131.304315
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 132.17388
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 133.043445
+    audioDurationSeconds: 1.304348
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 134.347793
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 134.782575
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 135.217358
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 135.65214
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 136.086923
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 136.521705
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 136.956488
+    audioDurationSeconds: 0.434782
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 137.39127
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 138.260835
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 139.1304
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 139.999965
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 140.86953
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 141.739095
+    audioDurationSeconds: 0.434783
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100
+  - hitTimeSeconds: 142.60866
+    audioDurationSeconds: 0.869565
+    playableDurationSeconds: 0
+    noteType: 1
+    minPressure: 15
+    maxPressure: 100

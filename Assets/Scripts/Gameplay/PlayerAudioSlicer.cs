@@ -1,15 +1,20 @@
 using System;
-using System.Collections;
 using UnityEngine;
 
 namespace PilloRhythm.Gameplay
 {
     public class PlayerAudioSlicer : MonoBehaviour
     {
-        [Header("Audio Settings")]
-        [Tooltip("Fade time in seconds to prevent audio clicks when stopping a note.")]
-        public float microFadeSeconds = 0.015f;
+        [Header("DSP Envelope Settings")]
+        [Tooltip("Sample-accurate fade-in (seconds) when resuming from silence. Prevents start clicks.")]
+        [Range(0.001f, 0.05f)]
+        public float fadeInSeconds = 0.004f;
 
+        [Tooltip("Sample-accurate fade-out (seconds) when closing a note or releasing a hold early.")]
+        [Range(0.004f, 0.1f)]
+        public float fadeOutSeconds = 0.015f;
+
+        [Header("Volume")]
         [Range(0f, 1f)]
         public float playerSliceVolume = 1f;
 
@@ -19,169 +24,108 @@ namespace PilloRhythm.Gameplay
         private AudioClip playerClip;
         private AudioClip missSfxClip;
 
-        // Two voices let one note fade out cleanly while the next note starts
-        private AudioSource[] sliceVoices;
-        private Coroutine[] voiceCoroutines;
-        private int activeVoiceIndex = -1;
-
-        // Separate audio source for miss feedback
+        private AudioSource playerSource;
+        private PlayerAudioGate playerGate;
         private AudioSource missSource;
 
         private void Awake()
         {
-            // Create the two slice voices automatically
-            sliceVoices = new AudioSource[2];
-            voiceCoroutines = new Coroutine[2];
+            // Dedicated child GameObject so OnAudioFilterRead only filters player.wav, never music.wav
+            GameObject stemChild = new GameObject("PlayerStemSource");
+            stemChild.transform.SetParent(transform);
 
-            for (int i = 0; i < 2; i++)
-            {
-                sliceVoices[i] = CreateVoiceSource($"SliceVoice_{i}");
-            }
+            playerSource = stemChild.AddComponent<AudioSource>();
+            playerSource.playOnAwake = false;
+            playerSource.loop = false;
+            playerSource.spatialBlend = 0f;
 
-            // Create the miss sound source
-            missSource = CreateVoiceSource("MissSfxSource");
+            playerGate = stemChild.AddComponent<PlayerAudioGate>();
+            SyncGateSettings();
+
+            GameObject missChild = new GameObject("MissSfxSource");
+            missChild.transform.SetParent(transform);
+
+            missSource = missChild.AddComponent<AudioSource>();
+            missSource.playOnAwake = false;
+            missSource.loop = false;
+            missSource.spatialBlend = 0f;
         }
 
-        private AudioSource CreateVoiceSource(string childName)
+        private void OnValidate()
         {
-            // Add a clean child GameObject with an AudioSource
-            GameObject child = new GameObject(childName);
-            child.transform.SetParent(transform);
+            SyncGateSettings();
+        }
 
-            AudioSource source = child.AddComponent<AudioSource>();
-            source.playOnAwake = false;
-            source.loop = false;
-            source.spatialBlend = 0f; // Pure 2D audio
-            return source;
+        private void SyncGateSettings()
+        {
+            if (playerGate == null) return;
+            playerGate.fadeInSeconds = fadeInSeconds;
+            playerGate.fadeOutSeconds = fadeOutSeconds;
         }
 
         public void SetClips(AudioClip playerStem, AudioClip missSfx)
         {
-            // Store the level's audio clips
             playerClip = playerStem;
             missSfxClip = missSfx;
         }
 
-        public void PlaySlice(double sliceStartSeconds, double sliceDurationSeconds)
+        public void StartSyncedPlayback(double startAtSeconds, double scheduledStartDsp)
         {
-            // Do nothing if no player audio is assigned
-            if (playerClip == null) return;
+            SyncGateSettings();
+            playerGate.ResetAll();
+            if (playerClip == null || playerSource == null) return;
 
-            // Fade out the previous voice if it is still playing
-            if (activeVoiceIndex >= 0 && sliceVoices[activeVoiceIndex].isPlaying)
-            {
-                StartVoiceFadeOut(activeVoiceIndex);
-            }
+            playerSource.Stop();
+            playerSource.clip = playerClip;
+            playerSource.volume = playerSliceVolume;
 
-            // Switch to the other voice in the 2-voice pool
-            activeVoiceIndex = (activeVoiceIndex + 1) % 2;
-            AudioSource voice = sliceVoices[activeVoiceIndex];
+            if (startAtSeconds >= playerClip.length) return;
 
-            // Stop any old coroutine on this voice and reset volume
-            StopVoiceCoroutine(activeVoiceIndex);
-            voice.Stop();
-            voice.clip = playerClip;
-            voice.volume = playerSliceVolume;
+            long playerStartSample = (long)Math.Round(startAtSeconds * playerClip.frequency);
+            playerSource.timeSamples = (int)Math.Clamp(playerStartSample, 0, playerClip.samples - 1);
 
-            // Jump to the exact sample position in player.wav
-            int startSample = Mathf.Clamp(
-                (int)(sliceStartSeconds * playerClip.frequency),
-                0,
-                playerClip.samples - 1
-            );
-            voice.timeSamples = startSample;
+            playerSource.PlayScheduled(scheduledStartDsp);
+        }
 
-            // Schedule a clean start and exact end on the DSP audio thread
-            double safeDuration = Math.Max(0.03, sliceDurationSeconds);
-            double startDsp = AudioSettings.dspTime + 0.005;
-            double endDsp = startDsp + safeDuration;
+        public void OpenGateWindow(double startDsp, double endDsp, bool isPlayerHold = false)
+        {
+            if (playerClip == null || playerGate == null) return;
 
-            voice.PlayScheduled(startDsp);
-            voice.SetScheduledEndTime(endDsp);
+            SyncGateSettings();
+            playerSource.volume = playerSliceVolume;
+            playerGate.OpenWindow(startDsp, endDsp, isPlayerHold);
+        }
 
-            // Fade out smoothly right before the slice ends to prevent clicks
-            voiceCoroutines[activeVoiceIndex] = StartCoroutine(
-                FadeOutBeforeScheduledEnd(activeVoiceIndex, endDsp)
-            );
+        public bool IsGateScheduledOpenAt(double queryDsp)
+        {
+            return playerGate != null && playerGate.IsScheduledOpenAt(queryDsp);
+        }
+
+        public void CompleteActiveHold()
+        {
+            if (playerGate != null)
+                playerGate.ClearActiveHoldFlag();
         }
 
         public void StopActiveSliceWithFade()
         {
-            // Smoothly stop the current hold note when the player releases early
-            if (activeVoiceIndex < 0) return;
-            if (!sliceVoices[activeVoiceIndex].isPlaying) return;
-
-            StartVoiceFadeOut(activeVoiceIndex);
+            if (playerGate != null)
+                playerGate.CloseActivePlayerHolds(AudioSettings.dspTime);
         }
 
         public void PlayMissSfx()
         {
-            // Play a soft miss sound without touching the music track
             if (missSfxClip == null || missSource == null) return;
             missSource.PlayOneShot(missSfxClip, missSfxVolume);
         }
 
         public void StopAll()
         {
-            // Stop every voice immediately (used when restarting or seeking)
-            if (sliceVoices == null) return;
+            if (playerGate != null)
+                playerGate.ResetAll();
 
-            for (int i = 0; i < sliceVoices.Length; i++)
-            {
-                StopVoiceCoroutine(i);
-                sliceVoices[i].Stop();
-                sliceVoices[i].volume = playerSliceVolume;
-            }
-            activeVoiceIndex = -1;
-        }
-
-        private void StartVoiceFadeOut(int index)
-        {
-            // Cancel any pending end-fade and fade out right now
-            StopVoiceCoroutine(index);
-            voiceCoroutines[index] = StartCoroutine(FadeOutNow(index));
-        }
-
-        private void StopVoiceCoroutine(int index)
-        {
-            if (voiceCoroutines[index] != null)
-            {
-                StopCoroutine(voiceCoroutines[index]);
-                voiceCoroutines[index] = null;
-            }
-        }
-
-        private IEnumerator FadeOutBeforeScheduledEnd(int index, double endDsp)
-        {
-            // Wait until just before the slice ends
-            double fadeStartDsp = endDsp - microFadeSeconds;
-            while (AudioSettings.dspTime < fadeStartDsp)
-            {
-                yield return null;
-            }
-
-            // Ramp volume down to zero
-            yield return FadeOutNow(index);
-        }
-
-        private IEnumerator FadeOutNow(int index)
-        {
-            AudioSource voice = sliceVoices[index];
-            float startVol = voice.volume;
-            float elapsed = 0f;
-
-            // Lower volume over a few milliseconds so there is no pop
-            while (elapsed < microFadeSeconds)
-            {
-                elapsed += Time.unscaledDeltaTime;
-                float t = Mathf.Clamp01(elapsed / microFadeSeconds);
-                voice.volume = Mathf.Lerp(startVol, 0f, t);
-                yield return null;
-            }
-
-            voice.volume = 0f;
-            voice.Stop();
-            voiceCoroutines[index] = null;
+            if (playerSource != null)
+                playerSource.Stop();
         }
     }
 }
