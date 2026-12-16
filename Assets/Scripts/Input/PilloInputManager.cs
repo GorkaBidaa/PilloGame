@@ -79,7 +79,6 @@ namespace PilloRhythm.Input
             smoothedPressure = Mathf.RoundToInt(smoothedFloat);
             normalizedPressure = settings != null ? settings.NormalizePressure(smoothedPressure) : smoothedPressure;
 
-            // Histéresis
             int effectiveRelease = Mathf.Min(releaseThresh, pressThresh);
             bool isPressedNow = wasPressedLastFrame
                 ? normalizedPressure >= effectiveRelease
@@ -90,7 +89,6 @@ namespace PilloRhythm.Input
 
             conductor.SetInputState(isPressedNow, normalizedPressure);
 
-            // Captura de pico en curso
             if (isCapturingPeak)
             {
                 peakTimer -= Time.deltaTime;
@@ -105,7 +103,7 @@ namespace PilloRhythm.Input
 
             if (justPressed)
             {
-                pressSongTime = conductor.currentSongTime; // instante REAL de la pulsación
+                pressSongTime = conductor.currentSongTime; // real-time capture of the song time when the input was pressed
                 peakPressure = normalizedPressure;
 
                 if (conductor.checkPressureRange)
@@ -115,7 +113,7 @@ namespace PilloRhythm.Input
                 }
                 else
                 {
-                    // Sin comprobar rango de presión no hace falta esperar: golpe inmediato
+                    // inmediate feedback mode, we send the input press event right away without waiting for peak capture
                     conductor.OnInputPressed(normalizedPressure, pressSongTime);
                 }
             }

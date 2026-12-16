@@ -258,34 +258,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf8d669a0947e44b94deded0cd35e88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PilloRhythm.UI.PressureFeedbackUI
-  inputManager: {fileID: 1936122430}
-  pressureBar: {fileID: 0}
-  softZoneIndicator: {fileID: 0}
-  hardZoneIndicator: {fileID: 0}
-  pressureText: {fileID: 0}
-  zoneText: {fileID: 0}
-  barHeight: 300
-  barWidth: 30
-  deadzoneColor:
-    r: 0.3
-    g: 0.3
-    b: 0.3
-    a: 0.5
-  softZoneColor:
-    r: 0.45
-    g: 0.8
-    b: 1
-    a: 0.3
-  hardZoneColor:
-    r: 0.08
-    g: 0.22
-    b: 0.65
-    a: 0.3
-  currentPressureColor:
-    r: 1
-    g: 1
-    b: 1
-    a: 1
 --- !u!4 &273719444
 Transform:
   m_ObjectHideFlags: 0
@@ -404,6 +376,14 @@ PrefabInstance:
     - target: {fileID: 132017260943514539, guid: fc5fc6936c2e6164fab2cf30e774167f, type: 3}
       propertyPath: m_Name
       value: PilloBridge
+      objectReference: {fileID: 0}
+    - target: {fileID: 6214896217515026689, guid: fc5fc6936c2e6164fab2cf30e774167f, type: 3}
+      propertyPath: softKeyPressure
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6214896217515026689, guid: fc5fc6936c2e6164fab2cf30e774167f, type: 3}
+      propertyPath: normalKeyPressure
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 8379699542033215169, guid: fc5fc6936c2e6164fab2cf30e774167f, type: 3}
       propertyPath: m_LocalPosition.x

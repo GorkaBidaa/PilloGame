@@ -8,102 +8,140 @@ public class PilloWindowsBridge : MonoBehaviour
 {
 #if UNITY_EDITOR_WIN
     [Header("Windows Simulator Settings")]
-    [Tooltip("Pressure value for Soft key (1).")]
-    public int softKeyPressure = 35;
+    [Tooltip("Pressure value for Soft key (1). Simulates a 15 tap.")]
+    public int softKeyPressure = 15;
 
-    [Tooltip("Pressure value for Normal key (2).")]
-    public int normalKeyPressure = 60;
+    [Tooltip("Pressure value for Normal key (2 or Space). Simulates a 50 tap.")]
+    public int normalKeyPressure = 50;
 
-    [Tooltip("Pressure value for Hard key (3).")]
-    public int hardKeyPressure = 90;
+    [Tooltip("Pressure value for Hard key (3). Simulates an 85 tap.")]
+    public int hardKeyPressure = 85;
 
-    [Tooltip("Pressure change per frame when holding ramp keys (Z/X).")]
-    public int rampSpeed = 3;
+    [Header("Ramp Settings")]
+    [Tooltip("Pressure change per SECOND when holding ramp keys (Z/X). E.g., 60 means +1 per frame at 60fps.")]
+    public float rampSpeed = 60f;
 
     private const string VirtualDeviceId = "Windows-Virtual-Pillo";
-    private int currentSimulatedPressure = 0;
+
+    // Internal float for smooth, frame-rate independent ramping
+    private float currentSimulatedPressureFloat = 0f;
+    private int lastSentPressure = 0;
 
     private void Start()
     {
         // Manually trigger the SDK initialization events on Windows Editor
-        // so the Pillo Simulator window leaves the "not initialized" state
         PilloDeviceManager.onCentralDidInitialize?.Invoke();
         PilloDeviceManager.onCentralDidStartScanning?.Invoke();
         PilloDeviceManager.onPeripheralDidConnect?.Invoke(VirtualDeviceId);
+
         Debug.Log("[PilloWindowsBridge] Virtual Pillo Central initialized for Windows Editor.");
-        Debug.Log("[PilloWindowsBridge] Controls: 1=Soft, 2=Normal, 3=Hard, Space=Quick Tap, Z= Ramp Up, X=Ramp Down");
+        Debug.Log("[PilloWindowsBridge] Controls: 1=Soft(15), 2/Space=Normal(50), 3=Hard(85) [Quick Tap], Z=Ramp Up, X=Ramp Down");
     }
 
     private void Update()
     {
-        bool pressureChanged = false;
-        int targetPressure = currentSimulatedPressure;
+        float targetPressureFloat = currentSimulatedPressureFloat;
+        bool tapKeyActive = false;
+        int tapTarget = 0;
 
-        // Discrete pressure keys
 #if ENABLE_INPUT_SYSTEM
         if (Keyboard.current != null)
         {
-            if (Keyboard.current.digit1Key.isPressed)
-                targetPressure = softKeyPressure;
-            else if (Keyboard.current.digit2Key.isPressed)
-                targetPressure = normalKeyPressure;
-            else if (Keyboard.current.digit3Key.isPressed)
-                targetPressure = hardKeyPressure;
+            var k = Keyboard.current;
 
-            // Ramp keys for gradual testing
-            if (Keyboard.current.zKey.isPressed)
-                targetPressure = Mathf.Min(100, currentSimulatedPressure + rampSpeed);
-            else if (Keyboard.current.xKey.isPressed)
-                targetPressure = Mathf.Max(0, currentSimulatedPressure - rampSpeed);
-
-            // Quick tap with Space
-            if (Keyboard.current.spaceKey.wasPressedThisFrame)
+            // Evaluate Quick Tap keys (1, 2, 3, Space)
+            // Priority: 3 > 2/Space > 1
+            if (k.digit3Key.isPressed)
             {
-                targetPressure = normalKeyPressure;
-                pressureChanged = true;
+                tapTarget = hardKeyPressure;
+                tapKeyActive = true;
             }
-            else if (Keyboard.current.spaceKey.wasReleasedThisFrame)
+            else if (k.digit2Key.isPressed || k.spaceKey.isPressed)
             {
-                targetPressure = 0;
-                pressureChanged = true;
+                tapTarget = normalKeyPressure;
+                tapKeyActive = true;
+            }
+            else if (k.digit1Key.isPressed)
+            {
+                tapTarget = softKeyPressure;
+                tapKeyActive = true;
+            }
+
+            if (tapKeyActive)
+            {
+                targetPressureFloat = tapTarget;
+            }
+            else
+            {
+                // If no tap key is held, check if one was just released to force drop to 0
+                if (k.digit1Key.wasReleasedThisFrame || k.digit2Key.wasReleasedThisFrame ||
+                    k.digit3Key.wasReleasedThisFrame || k.spaceKey.wasReleasedThisFrame)
+                {
+                    targetPressureFloat = 0f;
+                }
+                //Evaluate Ramp keys (Z, X) using deltaTime if no tap key is active
+                else
+                {
+                    if (k.zKey.isPressed)
+                        targetPressureFloat = Mathf.Min(100f, currentSimulatedPressureFloat + rampSpeed * Time.deltaTime);
+                    else if (k.xKey.isPressed)
+                        targetPressureFloat = Mathf.Max(0f, currentSimulatedPressureFloat - rampSpeed * Time.deltaTime);
+                }
             }
         }
 #else
-        if (UnityEngine.Input.GetKey(KeyCode.Alpha1))
-            targetPressure = softKeyPressure;
-        else if (UnityEngine.Input.GetKey(KeyCode.Alpha2))
-            targetPressure = normalKeyPressure;
-        else if (UnityEngine.Input.GetKey(KeyCode.Alpha3))
-            targetPressure = hardKeyPressure;
-        
-        if (UnityEngine.Input.GetKey(KeyCode.Z))
-            targetPressure = Mathf.Min(100, currentSimulatedPressure + rampSpeed);
-        else if (UnityEngine.Input.GetKey(KeyCode.X))
-            targetPressure = Mathf.Max(0, currentSimulatedPressure - rampSpeed);
-        
-        if (UnityEngine.Input.GetKeyDown(KeyCode.Space))
+        // Legacy Input System fallback
+        // 1. Evaluate Quick Tap keys
+        if (UnityEngine.Input.GetKey(KeyCode.Alpha3))
         {
-            targetPressure = normalKeyPressure;
-            pressureChanged = true;
+            tapTarget = hardKeyPressure;
+            tapKeyActive = true;
         }
-        else if (UnityEngine.Input.GetKeyUp(KeyCode.Space))
+        else if (UnityEngine.Input.GetKey(KeyCode.Alpha2) || UnityEngine.Input.GetKey(KeyCode.Space))
         {
-            targetPressure = 0;
-            pressureChanged = true;
+            tapTarget = normalKeyPressure;
+            tapKeyActive = true;
+        }
+        else if (UnityEngine.Input.GetKey(KeyCode.Alpha1))
+        {
+            tapTarget = softKeyPressure;
+            tapKeyActive = true;
+        }
+
+        if (tapKeyActive)
+        {
+            targetPressureFloat = tapTarget;
+        }
+        else
+        {
+            // Check for release to force 0
+            if (UnityEngine.Input.GetKeyUp(KeyCode.Alpha1) || UnityEngine.Input.GetKeyUp(KeyCode.Alpha2) || 
+                UnityEngine.Input.GetKeyUp(KeyCode.Alpha3) || UnityEngine.Input.GetKeyUp(KeyCode.Space))
+            {
+                targetPressureFloat = 0f;
+            }
+            // 2. Evaluate Ramp keys using deltaTime
+            else
+            {
+                if (UnityEngine.Input.GetKey(KeyCode.Z))
+                    targetPressureFloat = Mathf.Min(100f, currentSimulatedPressureFloat + rampSpeed * Time.deltaTime);
+                else if (UnityEngine.Input.GetKey(KeyCode.X))
+                    targetPressureFloat = Mathf.Max(0f, currentSimulatedPressureFloat - rampSpeed * Time.deltaTime);
+            }
         }
 #endif
 
-        // Smooth transition for ramp keys
-        if (targetPressure != currentSimulatedPressure)
-        {
-            currentSimulatedPressure = targetPressure;
-            pressureChanged = true;
-        }
+        // Update internal float state
+        currentSimulatedPressureFloat = targetPressureFloat;
 
-        // Send pressure to SDK
-        if (pressureChanged)
+        // Convert to int for SDK
+        int intPressure = Mathf.RoundToInt(currentSimulatedPressureFloat);
+
+        // Send pressure to SDK only if the integer value changed
+        if (intPressure != lastSentPressure)
         {
-            PilloDeviceManager.onPeripheralPressureDidChange?.Invoke(VirtualDeviceId, currentSimulatedPressure);
+            lastSentPressure = intPressure;
+            PilloDeviceManager.onPeripheralPressureDidChange?.Invoke(VirtualDeviceId, intPressure);
         }
     }
 #endif

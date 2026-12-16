@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc5d3ba5fa7bf2746aeb413ba99af9ea, type: 3}
   m_Name: PilloInputSettings
   m_EditorClassIdentifier: Assembly-CSharp::PilloRhythm.Input.PilloInputSettings
-  restingBaseline: 5
-  comfortableMaxPressure: 85
+  restingBaseline: 0
+  comfortableMaxPressure: 100
   pressThreshold: 15
   releaseThreshold: 10
   smoothingFactor: 0.3
   peakCaptureWindowSeconds: 0.08
-  softBandMax: 60
-  hardBandMin: 40
+  softBandMax: 40
+  hardBandMin: 60
   holdGracePeriodSeconds: 0.15
-  gradualZoneProgressionTolerance: 10
+  gradualZoneProgressionTolerance: 5

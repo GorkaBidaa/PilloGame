@@ -88,10 +88,10 @@ namespace PilloRhythm.Core
         {
             return type switch
             {
-                PilloNoteType.SoftTap => softYOffset,
-                PilloNoteType.SoftHold => softYOffset,
-                PilloNoteType.HardTap => hardYOffset,
-                PilloNoteType.HardHold => hardYOffset,
+                PilloNoteType.SoftTap => hardYOffset,  
+                PilloNoteType.SoftHold => hardYOffset, 
+                PilloNoteType.HardTap => softYOffset,  
+                PilloNoteType.HardHold => softYOffset, 
                 _ => 0f
             };
         }
